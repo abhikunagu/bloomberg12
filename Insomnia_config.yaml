@@ -1,0 +1,258 @@
+_type: export
+__export_format: 4
+__export_date: 2021-11-19T14:52:32.774Z
+__export_source: insomnia.desktop.app:v7.0.6
+resources:
+  - _id: req_c2e4cf14668742b1be9e4ac7bb5d03de
+    authentication: {}
+    body: {}
+    created: 1637331798806
+    description: ""
+    headers: []
+    isPrivate: false
+    metaSortKey: -1637331798806
+    method: POST
+    modified: 1637333520293
+    name: login
+    parameters: []
+    parentId: wrk_e88257a2192440dd9a63384317c8450c
+    settingDisableRenderRequestBody: false
+    settingEncodeUrl: true
+    settingFollowRedirects: global
+    settingRebuildPath: true
+    settingSendCookies: true
+    settingStoreCookies: true
+    url: "{{ login_url  }}"
+    _type: request
+  - _id: wrk_e88257a2192440dd9a63384317c8450c
+    created: 1637330052418
+    description: ""
+    modified: 1637330052418
+    name: Bloomberg
+    parentId: null
+    _type: workspace
+  - _id: req_6cf7da72736d4a09916380ffc6fe0a8d
+    authentication: {}
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"requestName": "test-adhoc",
+        	"fields": [
+        		{
+        			"fieldName": "NAME",
+        			"type": "String"
+        		},
+        		{
+        			"fieldName": "PX_LAST",
+        			"type": "Numeric"
+        		}
+        	],
+        	"designators": [
+        		{
+        			"designatorId": "USOSFR1",
+        			"pricingSource": "BGNL Curncy"
+        		},
+        		{
+        			"designatorId": "USOSFR2",
+        			"pricingSource": "BGNL Curncy"
+        		},
+        		{
+        			"designatorId": "USOSFR3",
+        			"pricingSource": "BGNL Curncy"
+        		},
+        		{
+        			"designatorId": "USOSFR5",
+        			"pricingSource": "BGNL Curncy"
+        		},
+        		{
+        			"designatorId": "USOSFR10",
+        			"pricingSource": "BGNL Curncy"
+        		},
+        		{
+        			"designatorId": "USOSFR20",
+        			"pricingSource": "BGNL Curncy"
+        		},
+        		{
+        			"designatorId": "USOSFR30",
+        			"pricingSource": "BGNL Curncy"
+        		},
+        		{
+        			"designatorId": "SR1M",
+        			"pricingSource": "Index"
+        		},
+        		{
+        			"designatorId": "SR3M",
+        			"pricingSource": "Index"
+        		},
+        		{
+        			"designatorId": "SR6M",
+        			"pricingSource": "Index"
+        		}
+        	],
+        	"resultTarget": {
+        		"targetType": "EMAIL",
+        		"target": "mohammad.jabr@nexteraenergy.com"
+        	}
+        }
+    created: 1637330727028
+    description: ""
+    headers:
+      - id: pair_f56ecf5a721d4546933b253d586df515
+        name: Content-Type
+        value: application/json
+    isPrivate: false
+    metaSortKey: -1637330727028
+    method: POST
+    modified: 1637332134070
+    name: adhoc
+    parameters: []
+    parentId: wrk_e88257a2192440dd9a63384317c8450c
+    settingDisableRenderRequestBody: false
+    settingEncodeUrl: true
+    settingFollowRedirects: global
+    settingRebuildPath: true
+    settingSendCookies: true
+    settingStoreCookies: true
+    url: "{{ base_url  }}/capture-adhoc"
+    _type: request
+  - _id: req_cd9448b43a0b4ddea7653250819fb827
+    authentication: {}
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"group" : "TICKER::d"
+        }
+    created: 1637331924799
+    description: ""
+    headers:
+      - id: pair_8cc4f0c6c2d746ea9b9630607952bf63
+        name: Content-Type
+        value: application/json
+    isPrivate: false
+    metaSortKey: -1637330727015.5
+    method: POST
+    modified: 1637332729654
+    name: run-group
+    parameters: []
+    parentId: wrk_e88257a2192440dd9a63384317c8450c
+    settingDisableRenderRequestBody: false
+    settingEncodeUrl: true
+    settingFollowRedirects: global
+    settingRebuildPath: true
+    settingSendCookies: true
+    settingStoreCookies: true
+    url: "{{ base_url  }}/run-group"
+    _type: request
+  - _id: req_c01615dd93474224be1310cebfee4fae
+    authentication: {}
+    body: {}
+    created: 1637332714194
+    description: ""
+    headers: []
+    isPrivate: false
+    metaSortKey: -1637330727003
+    method: POST
+    modified: 1637332761806
+    name: bloomberg-daily-full-test
+    parameters: []
+    parentId: wrk_e88257a2192440dd9a63384317c8450c
+    settingDisableRenderRequestBody: false
+    settingEncodeUrl: true
+    settingFollowRedirects: global
+    settingRebuildPath: true
+    settingSendCookies: true
+    settingStoreCookies: true
+    url: "{{ base_url  }}/full-test-bloomberg-daily"
+    _type: request
+  - _id: env_cf067c5a81e0235666cffb54ece44eac1780d142
+    color: null
+    created: 1637330052546
+    data:
+      base_url: https://{{host}}/api/bloomberg-acl-service
+      login_url: https://{{host}}/auth/login
+    dataPropertyOrder:
+      "&":
+        - base_url
+        - login_url
+    isPrivate: false
+    metaSortKey: 1637330052546
+    modified: 1637331622682
+    name: Base Environment
+    parentId: wrk_e88257a2192440dd9a63384317c8450c
+    _type: environment
+  - _id: jar_cf067c5a81e0235666cffb54ece44eac1780d142
+    cookies:
+      - creation: 2021-11-19T14:23:51.472Z
+        domain: devcredit.nee.com
+        extensions:
+          - SameSite=None
+        hostOnly: false
+        httpOnly: true
+        id: "9433697283140741"
+        key: its
+        lastAccessed: 2021-11-19T14:23:51.472Z
+        maxAge: 28800
+        path: /
+        secure: true
+        value: QR5aLNYQ0liJBugwBqTlJQuOr8zWxbRU9MWjaFylD8q5kzCdGerBnnq_AyP-f3PjDPRheo1jsExGoxpo-FCzcUTjpoxjOyffrWviscaDRsr15KXObUn-J-7SWJZIxQYVwWHsKAyVO-i6PSKYNesOhaxScoYaFGhf1aNY9mjkFn8crecR-7SIVwW-3iOkd8-Hx0P0Un5ope2p24M6CjWWJqtLEHgAGFfJmO7QSL75i3QWX8fjFUAdJl6IIhD0fXDUs69isBT8mM36CACeNBqOwMUKb3XPevWzEX5OPpc3yqQ0VSMBpK4IVV0wTs8KTlbrV1cWJ_nvP1g_M_KSmjgf7Q
+      - creation: 2021-11-19T14:23:51.472Z
+        domain: devcredit.nee.com
+        extensions:
+          - SameSite=None
+        hostOnly: false
+        id: "5192785055011777"
+        key: itp
+        lastAccessed: 2021-11-19T14:23:51.472Z
+        maxAge: 28800
+        path: /
+        secure: true
+        value: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJraWQiOiIxNzY4YjkyZS05NmRjLTRmOWMtODA3MC00MzlmYzAzMTRlN2QiLCJpc3MiOiJkZXZjcmVkaXQubmVlLmNvbSIsImV4cCI6MTYzNzM2MDYzMCwiaWF0IjoxNjM3MzMxODMwfQ
+    created: 1637330052554
+    modified: 1637331831483
+    name: Default Jar
+    parentId: wrk_e88257a2192440dd9a63384317c8450c
+    _type: cookie_jar
+  - _id: env_5b4bd18bc7a14477ab9a1269ac76b9a5
+    color: "#00c800"
+    created: 1637330240940
+    data:
+      host: devcredit.nee.com
+    dataPropertyOrder:
+      "&":
+        - host
+    isPrivate: false
+    metaSortKey: 1637330240940
+    modified: 1637330642565
+    name: dev
+    parentId: env_cf067c5a81e0235666cffb54ece44eac1780d142
+    _type: environment
+  - _id: env_4de1a19ab1254df08d87361d8a0d8bb0
+    color: "#0619cd"
+    created: 1637330377885
+    data:
+      host: uatcredit.nee.com
+    dataPropertyOrder:
+      "&":
+        - host
+    isPrivate: false
+    metaSortKey: 1637330377885
+    modified: 1637330660834
+    name: uat
+    parentId: env_cf067c5a81e0235666cffb54ece44eac1780d142
+    _type: environment
+  - _id: env_1a487d99316c4f87a3aac29ee56d7305
+    color: "#d70005"
+    created: 1637330408723
+    data:
+      host: credit.nee.com
+    dataPropertyOrder:
+      "&":
+        - host
+    isPrivate: false
+    metaSortKey: 1637330408723
+    modified: 1637331685439
+    name: prod
+    parentId: env_cf067c5a81e0235666cffb54ece44eac1780d142
+    _type: environment

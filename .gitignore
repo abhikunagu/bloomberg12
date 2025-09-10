@@ -1,0 +1,46 @@
+HELP.md
+.gradle
+builder.sh
+build/
+reports/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**
+!**/src/test/**
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+
+src/test/resources/.bloomberg-creds.json
+/src/main/resources/.bloomberg-creds.json
+
+*.removed
+tmp-scripts
+deployer.sh
+revision.txt
+remote-git-repo.txt
+.java-version
+bin/

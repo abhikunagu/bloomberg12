@@ -1,0 +1,142 @@
+region: us-east-1
+project: ph558-fusion
+
+
+stacks:
+  bloomberg-acl-service:
+    source: ./cloud-formation.yml
+    parameters:
+
+      # -------------------------------------------------------
+      # It's assumed that you're working in a NEER___ aws cloud
+      # environment and are following team fusion's convention
+      # for the lower level stacks (ALB, S3, messaging, etc)
+      # if you do not need or want these feel free to remove
+      # -------------------------------------------------------
+      - AppName:
+      - AppCode:
+      - TeamName:
+      - TeamEmail:
+      - ResourcePrefix:
+      - LambdaCommonSecurityGroup:
+      - GlobalResourcePrefix:
+      - S3Bucket:
+      - S3BucketArn:
+      - HostName:
+
+      # -------------------------------------------------------
+      # required parameters update values as needed
+      # -------------------------------------------------------
+      - Handler: com.nextera.fim.StreamLambdaHandler::handleRequest
+      - Runtime: java11
+      - Memory: 512
+      - Timeout: 900
+      - LogRentention: 30
+      - ProxyUrlParameter:
+
+      # -------------------------------------------------------
+      # for lambdas using the cloud-watch scheduler
+      # to initialize the application on a schedule
+      # set the cron expression here.
+      # EST and EDT: The Main Difference
+      #   EST is when North Americans live with it during fall and winter.
+      #   EDT happens during spring and summer.
+      # Just remember the world daylight to connote spring and summer because there are additional daylight hours used during this period.
+      # -------------------------------------------------------
+      - Schedule6pmEDT: cron(0 22 ? * MON-SUN *)
+      - Schedule6pmEST: cron(0 23 ? * MON-SUN *)
+
+      # -------------------------------------------------------
+      # for lambdas behind the Load Balancer set RulePriority
+      # dynamically... network defaults based on
+      # fusion infrastructure stack convention
+      # -------------------------------------------------------
+      - ALBListener:
+      - HashVersion:
+      - Priority: 1657
+
+      # -------------------------------------------------------
+      # a prerequisite of building a lambda with a role in
+      # a NEER cloud is to have the NEEito build role as
+      # well as a permission boundary
+      # -------------------------------------------------------
+      - RolePermissionBoundary:
+
+
+      # -------------------------------------------------------
+      # deployment time parameters handled by the deployer
+      # set these using environment vars or arguments
+      # provided to the script at runtime
+      # -------------------------------------------------------
+      - AppRepo:
+      - CheckSum:
+      - AppVersion:
+      - Environment:
+      - RevisionHash:
+      - MessageBusSizeConstraint:
+
+
+      # -------------------------------------------------------
+      # datasource credentials and host identifiers
+      # set these using environment variables
+      # provided to the script at runtime
+      # -------------------------------------------------------
+#      - EmtTnsName:
+#      - EMTReadOnlySecretArn:
+#      - EmtReadOnlySecretParameterPath:
+#      - EMTReadWriteSecretArn:
+#      - EmtReadWriteSecretParameterPath:
+
+      # -------------------------------------------------------
+      # for lambdas using the message-bus you will
+      # likely need these they are environment
+      # specific and need to be set at runtime
+      # -------------------------------------------------------
+#      - MessageStore: # not typically needed (references the message data store)
+      - MessageBusURI:
+      - MessageTopicArn:
+      - MessageTopicName:
+      - MessageBusHostPort:
+      - MessagePublisherSecurityGroup:
+      - BloombergSecretParameterPath:
+      - BloombergSecretArn:
+
+      # -------------------------------------------------------
+      # fusion message-bus, filter incoming messages for
+      # specific messageType value. provide a comma
+      # separated list of messages this lambda handles
+      # -------------------------------------------------------
+      - FilterPolicyMessageTypes: "MessagesReplayedEvent,\
+                                  ExecuteLegacyBloombergProcessCommand,\
+                                  LegacyBloombergProcessExecutedEvent,\
+                                  FetchLegacyBloombergProcessOutputCommand,\
+                                  LegacyBloombergProcessCompletedEvent,\
+                                  MarketDesignatorAddedEvent,\
+                                  DailyMarketDataRequestedEvent,\
+                                  DailyMarketDataCapturedEvent,\
+                                  FetchDailyMarketDataCommand,\
+                                  FetchMarketDataCommand,\
+                                  MarketDataCapturedEvent,\
+                                  CaptureDailyMarketDataCommand,\
+                                  CaptureMarketDataCommand,\
+                                  MarketDataRequestedEvent,\
+                                  CaptureMarketDataFailedEvent,\
+                                  SurveillanceDesignatorAllocatedEvent,\
+                                  MarketDesignatorActivatedEvent,\
+                                  MarketDesignatorDeactivatedEvent,\
+                                  ClearMarketDesignatorsRatingCommand"
+
+
+    # -------------------------------------------------------
+    # tags follow all resource that you have permission to
+    # tag and that accept tags as a property that are part
+    # of the stack described herein add as needed
+    # -------------------------------------------------------
+    tags:
+      - AppRepo:
+      - AppCode:
+      - Team:
+      - TeamName:
+      - TeamEmail:
+      - AppVersion:
+      - RevisionHash:
