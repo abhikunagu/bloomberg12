@@ -1,0 +1,38 @@
+#
+#    @JsonProperty
+#    private Map<String, String> headers;
+#
+#    @JsonProperty(required = true)
+#    private String requestName;
+#
+#    @JsonProperty(required = true)
+#    private List<BloombergField> fields;
+#
+#    @JsonProperty(required = true)
+#    private List<BloombergDesignator> designators;
+#
+#    @JsonProperty(required = true)
+#    private Target resultTarget;
+
+## CApture AdHoc
+POST https://devcredit.nee.com/api/bloomberg-acl-service/capture-adhoc
+content-type: application/json
+
+{
+  "requestName": "jeff-testing-adhoc-request",
+  "fields": [
+    {
+      "fieldName": "PX_LAST",
+      "type": "Numeric"
+    }
+  ],
+  "designators": [
+    {
+      "designatorId": "NEE"
+    }
+  ],
+  "resultTarget": {
+    "target": "dl-team-fusion@nee.com",
+    "targetType": "EMAIL"
+  }
+}
